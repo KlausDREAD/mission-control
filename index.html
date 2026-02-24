@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control | Klaus & Tshephang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="command" class="logo-icon"></i>
+                    <span class="logo-text">Mission Control</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Main</div>
+                <ul class="nav-items">
+                    <li class="nav-item active" data-view="tasks">
+                        <i data-lucide="layout-kanban"></i>
+                        <span>Tasks Board</span>
+                    </li>
+                    <li class="nav-item" data-view="pipeline">
+                        <i data-lucide="git-branch"></i>
+                        <span>Content Pipeline</span>
+                    </li>
+                    <li class="nav-item" data-view="memory">
+                        <i data-lucide="brain"></i>
+                        <span>Memory</span>
+                    </li>
+                    <li class="nav-item" data-view="calendar">
+                        <i data-lucide="calendar"></i>
+                        <span>Calendar</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Team</div>
+                <ul class="nav-items">
+                    <li class="nav-item" data-view="office">
+                        <i data-lucide="monitor"></i>
+                        <span>The Office</span>
+                    </li>
+                    <li class="nav-item" data-view="team">
+                        <i data-lucide="users"></i>
+                        <span>Team Structure</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">T</div>
+                    <div class="user-details">
+                        <span class="user-name">Tshephang</span>
+                        <span class="user-role">Commander</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="page-title">Tasks Board</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search across mission control..." id="globalSearch">
+                    </div>
+                    <button class="btn btn-primary" id="newTaskBtn">
+                        <i data-lucide="plus"></i>
+                        New Task
+                    </button>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                
+                <!-- Tasks Board View -->
+                <div class="view active" id="tasks-view">
+                    <div class="board-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="totalTasks">0</span>
+                            <span class="stat-label">Total Tasks</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="inProgressTasks">0</span>
+                            <span class="stat-label">In Progress</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="completedTasks">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="completionRate">0%</span>
+                            <span class="stat-label">Completion Rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="kanban-board">
+                        <div class="kanban-column" data-status="backlog">
+                            <div class="column-header">
+                                <span class="column-title">Backlog</span>
+                                <span class="column-count">0</span>
+                            </div>
+                            <div class="column-content" id="backlogColumn"></div>
+                        </div>
+                        
+                        <div class="kanban-column" data-status="in-progress">
+                            <div class="column-header">
+                                <span class="column-title">In Progress</span>
+                                <span class="column-count">0</span>
+                            </div>
+                            <div class="column-content" id="inProgressColumn"></div>
+                        </div>
+                        
+                        <div class="kanban-column" data-status="review">
+                            <div class="column-header">
+                                <span class="column-title">Review</span>
+                                <span class="column-count">0</span>
+                            </div>
+                            <div class="column-content" id="reviewColumn"></div>
+                        </div>
+                        
+                        <div class="kanban-column" data-status="done">
+                            <div class="column-header">
+                                <span class="column-title">Done</span>
+                                <span class="column-count">0</span>
+                            </div>
+                            <div class="column-content" id="doneColumn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Pipeline View -->
+                <div class="view" id="pipeline-view">
+                    <div class="pipeline-container">
+                        <div class="pipeline-column" data-stage="ideas">
+                            <div class="pipeline-header">
+                                <div class="pipeline-icon"><i data-lucide="lightbulb"></i></div>
+                                <h3>Ideas</h3>
+                                <span class="pipeline-count">0</span>
+                            </div>
+                            <div class="pipeline-content" id="ideasColumn"></div>
+                        </div>
+                        
+                        <div class="pipeline-column" data-stage="scripting">
+                            <div class="pipeline-header">
+                                <div class="pipeline-icon"><i data-lucide="file-text"></i></div>
+                                <h3>Scripting</h3>
+                                <span class="pipeline-count">0</span>
+                            </div>
+                            <div class="pipeline-content" id="scriptingColumn"></div>
+                        </div>
+                        
+                        <div class="pipeline-column" data-stage="thumbnail">
+                            <div class="pipeline-header">
+                                <div class="pipeline-icon"><i data-lucide="image"></i></div>
+                                <h3>Thumbnail</h3>
+                                <span class="pipeline-count">0</span>
+                            </div>
+                            <div class="pipeline-content" id="thumbnailColumn"></div>
+                        </div>
+                        
+                        <div class="pipeline-column" data-stage="editing">
+                            <div class="pipeline-header">
+                                <div class="pipeline-icon"><i data-lucide="scissors"></i></div>
+                                <h3>Editing</h3>
+                                <span class="pipeline-count">0</span>
+                            </div>
+                            <div class="pipeline-content" id="editingColumn"></div>
+                        </div>
+                        
+                        <div class="pipeline-column" data-stage="publishing">
+                            <div class="pipeline-header">
+                                <div class="pipeline-icon"><i data-lucide="upload"></i></div>
+                                <h3>Publishing</h3>
+                                <span class="pipeline-count">0</span>
+                            </div>
+                            <div class="pipeline-content" id="publishingColumn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory View -->
+                <div class="view" id="memory-view">
+                    <div class="memory-container">
+                        <div class="memory-sidebar">
+                            <div class="memory-filters">
+                                <h3>Filters</h3>
+                                <div class="filter-group">
+                                    <label>Category</label>
+                                    <select id="memoryCategoryFilter">
+                                        <option value="all">All Categories</option>
+                                        <option value="decisions">Decisions</option>
+                                        <option value="learnings">Learnings</option>
+                                        <option value="projects">Projects</option>
+                                        <option value="conversations">Conversations</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>Date Range</label>
+                                    <select id="memoryDateFilter">
+                                        <option value="all">All Time</option>
+                                        <option value="today">Today</option>
+                                        <option value="week">This Week</option>
+                                        <option value="month">This Month</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="memory-stats">
+                                <div class="memory-stat">
+                                    <span class="memory-stat-value" id="totalMemories">0</span>
+                                    <span class="memory-stat-label">Total Memories</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="memory-content">
+                            <div class="memory-search">
+                                <i data-lucide="search"></i>
+                                <input type="text" placeholder="Search memories..." id="memorySearch">
+                            </div>
+                            <div class="memory-list" id="memoryList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar View -->
+                <div class="view" id="calendar-view">
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="btn btn-icon" id="prevMonth">
+                                <i data-lucide="chevron-left"></i>
+                            </button>
+                            <h2 id="currentMonth">February 2026</h2>
+                            <button class="btn btn-icon" id="nextMonth">
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-weekdays">
+                                <span>Sun</span><span>Mon</span><span>Tue</span>
+                                <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            </div>
+                            <div class="calendar-days" id="calendarDays"></div>
+                        </div>
+                        <div class="scheduled-tasks">
+                            <h3>Scheduled Tasks</h3>
+                            <div class="task-list" id="scheduledTaskList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Office View -->
+                <div class="view" id="office-view">
+                    <div class="office-container">
+                        <div class="office-header">
+                            <h2>The Office</h2>
+                            <div class="office-status">
+                                <span class="status-indicator active"></span>
+                                <span>5 Agents Online</span>
+                            </div>
+                        </div>
+                        <div class="office-floor">
+                            <div class="work-area" id="workArea1">
+                                <div class="desk">
+                                    <div class="computer" id="comp1"></div>
+                                    <div class="agent-avatar" data-agent="klaus" id="klausAvatar">
+                                        <div class="agent-name">Klaus</div>
+                                        <div class="agent-status working">Working</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="work-area" id="workArea2">
+                                <div class="desk">
+                                    <div class="computer" id="comp2"></div>
+                                    <div class="agent-avatar" data-agent="developer" id="devAvatar">
+                                        <div class="agent-name">Dev-1</div>
+                                        <div class="agent-status idle">Idle</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="work-area" id="workArea3">
+                                <div class="desk">
+                                    <div class="computer" id="comp3"></div>
+                                    <div class="agent-avatar" data-agent="writer" id="writerAvatar">
+                                        <div class="agent-name">Writer-1</div>
+                                        <div class="agent-status working">Working</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="work-area" id="workArea4">
+                                <div class="desk">
+                                    <div class="computer" id="comp4"></div>
+                                    <div class="agent-avatar" data-agent="designer" id="designerAvatar">
+                                        <div class="agent-name">Designer-1</div>
+                                        <div class="agent-status break">On Break</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="work-area" id="workArea5">
+                                <div class="desk">
+                                    <div class="computer" id="comp5"></div>
+                                    <div class="agent-avatar" data-agent="analyst" id="analystAvatar">
+                                        <div class="agent-name">Analyst-1</div>
+                                        <div class="agent-status working">Working</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="live-activity">
+                            <h3>Live Activity</h3>
+                            <div class="activity-feed" id="activityFeed"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team View -->
+                <div class="view" id="team-view">
+                    <div class="team-container">
+                        <div class="team-header">
+                            <h2>Meet the Team</h2>
+                            <p>5 AI agents, each with a role and clear personality</p>
+                        </div>
+                        
+                        <div class="team-lead">
+                            <div class="lead-card">
+                                <div class="lead-avatar">K</div>
+                                <div class="lead-info">
+                                    <h3>Klaus</h3>
+                                    <span class="lead-role">Lead Architect & Commander</span>
+                                    <p>Primary AI assistant responsible for system architecture, strategic decisions, and overall mission coordination.</p>
+                                    <div class="lead-skills">
+                                        <span class="skill-tag">System Design</span>
+                                        <span class="skill-tag">Security</span>
+                                        <span class="skill-tag">Strategy</span>
+                                        <span class="skill-tag">Coordination</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-grid">
+                            <div class="team-card" data-role="developer">
+                                <div class="team-avatar dev">D</div>
+                                <h4>Dev-1</h4>
+                                <span class="team-role">Developer</span>
+                                <p>Code implementation, debugging, and technical solutions.</p>
+                                <div class="team-skills">
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">Terraform</span>
+                                </div>
+                            </div>
+                            
+                            <div class="team-card" data-role="writer">
+                                <div class="team-avatar writer">W</div>
+                                <h4>Writer-1</h4>
+                                <span class="team-role">Content Writer</span>
+                                <p>Documentation, copywriting, and content creation.</p>
+                                <div class="team-skills">
+                                    <span class="skill-tag">Documentation</span>
+                                    <span class="skill-tag">Copywriting</span>
+                                    <span class="skill-tag">SEO</span>
+                                </div>
+                            </div>
+                            
+                            <div class="team-card" data-role="designer">
+                                <div class="team-avatar designer">De</div>
+                                <h4>Designer-1</h4>
+                                <span class="team-role">UI/UX Designer</span>
+                                <p>Visual design, user experience, and interface creation.</p>
+                                <div class="team-skills">
+                                    <span class="skill-tag">UI Design</span>
+                                    <span class="skill-tag">UX Research</span>
+                                    <span class="skill-tag">Figma</span>
+                                </div>
+                            </div>
+                            
+                            <div class="team-card" data-role="analyst">
+                                <div class="team-avatar analyst">A</div>
+                                <h4>Analyst-1</h4>
+                                <span class="team-role">Data Analyst</span>
+                                <p>Data analysis, reporting, and insights generation.</p>
+                                <div class="team-skills">
+                                    <span class="skill-tag">Analytics</span>
+                                    <span class="skill-tag">Reporting</span>
+                                    <span class="skill-tag">Visualization</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- New Task Modal -->
+    <div class="modal" id="newTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Task</h3>
+                <button class="btn btn-icon close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Task Title</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task title...">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="taskDescription" rows="3" placeholder="Enter description..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Assignee</label>
+                        <select id="taskAssignee">
+                            <option value="klaus">Klaus</option>
+                            <option value="developer">Dev-1</option>
+                            <option value="writer">Writer-1</option>
+                            <option value="designer">Designer-1</option>
+                            <option value="analyst">Analyst-1</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Due Date</label>
+                    <input type="date" id="taskDueDate">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Cancel</button>
+                <button class="btn btn-primary" id="saveTaskBtn">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
